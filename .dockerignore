@@ -1,0 +1,14 @@
+target
+.git
+.gitignore
+**/*.md
+!README.md
+config/telemetry.toml
+config/*.local.toml
+*.pem
+*.key
+*.p12
+.env
+.env.*
+docs
+deploy

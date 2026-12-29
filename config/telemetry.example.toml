@@ -1,0 +1,70 @@
+# WenKernel Telemetry 服务配置示例
+# 复制本文件为 telemetry.toml 并按实际环境修改。
+# 注意：不要将包含真实凭据的生产配置提交到公开仓库。
+
+[server]
+# 服务监听地址
+listen_addr = "0.0.0.0:8080"
+# 对外公开的基础 URL（用于文档与策略展示）
+public_base_url = "https://telemetry.wjm.nki.pw"
+
+[database]
+# 启用后将遥测写入 PostgreSQL（并执行幂等去重）
+enabled = false
+# PostgreSQL 连接串（请替换为实际值；生产环境建议通过部署系统注入）
+url = "postgres://telemetry:CHANGE_ME@127.0.0.1:5432/telemetry"
+max_connections = 20
+connect_timeout_seconds = 10
+
+[redis]
+# Redis 用于限流/缓存/请求协调。自托管可按需关闭。
+enabled = false
+url = "redis://127.0.0.1:6379/0"
+
+[tls]
+# 若由反向代理（如 Nginx/Caddy）终止 TLS，可保持 false。
+enabled = false
+# enabled = true 时必须配置以下两个路径：
+# cert_path = "/etc/wen-telemetry/tls/fullchain.pem"
+# key_path = "/etc/wen-telemetry/tls/privkey.pem"
+
+[limits]
+# 单请求体最大字节数（默认 256 KiB）
+max_request_body_bytes = 262144
+# 每个 IP 每分钟允许的请求数（自适应限流启用时会按负载动态收紧）
+rate_limit_per_minute = 120
+adaptive_rate_limiting = true
+
+[retention]
+# 原始遥测保留天数（0 表示不自动清理，不推荐）
+raw_telemetry_days = 90
+# 聚合统计保留天数
+aggregate_days = 365
+
+[logging]
+# trace | debug | info | warn | error
+level = "info"
+# 生产环境建议开启 JSON 日志
+json = false
+
+[modules]
+# 模块开关（仅控制是否接受/暴露对应模块；不影响已存储数据）
+hardware = true
+kernel = true
+performance = true
+filesystem = true
+network = true
+compatibility = true
+crash = true
+
+[metadata]
+service_name = "WenKernel Telemetry"
+# official_hosted | self_hosted
+deployment_mode = "self_hosted"
+operator_name = "Your Organization"
+contact_email = "admin@email.jiyuntech.dpdns.org"
+# 策略文本版本（策略内容更新时应同步递增）
+policy_version = "v0.1-draft"
+
+
+

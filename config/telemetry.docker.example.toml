@@ -1,0 +1,47 @@
+# Docker/self-host 示例配置（请复制后修改，勿提交真实凭据）
+
+[server]
+listen_addr = "0.0.0.0:8080"
+public_base_url = "http://localhost:8080"
+
+[database]
+enabled = true
+url = "postgres://telemetry:change_me@postgres:5432/telemetry"
+max_connections = 20
+connect_timeout_seconds = 10
+
+[redis]
+enabled = false
+url = "redis://redis:6379/0"
+
+[tls]
+enabled = false
+
+[limits]
+max_request_body_bytes = 262144
+rate_limit_per_minute = 120
+adaptive_rate_limiting = true
+
+[retention]
+raw_telemetry_days = 90
+aggregate_days = 365
+
+[logging]
+level = "info"
+json = true
+
+[modules]
+hardware = true
+kernel = true
+performance = true
+filesystem = true
+network = true
+compatibility = true
+crash = true
+
+[metadata]
+service_name = "WenKernel Telemetry"
+deployment_mode = "self_hosted"
+operator_name = "Your Organization"
+contact_email = "admin@email.jiyuntech.dpdns.org"
+policy_version = "v0.1-draft"

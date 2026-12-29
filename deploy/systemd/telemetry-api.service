@@ -1,0 +1,26 @@
+[Unit]
+Description=WenKernel Telemetry API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=telemetry
+Group=telemetry
+WorkingDirectory=/opt/wen-telemetry
+ExecStart=/opt/wen-telemetry/telemetry-api /etc/wen-telemetry/telemetry.toml
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65535
+# 建议配合反向代理或原生 TLS 使用
+Environment=RUST_LOG=info
+
+# 安全加固（按发行版环境调整）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/wen-telemetry
+
+[Install]
+WantedBy=multi-user.target

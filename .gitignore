@@ -1,0 +1,12 @@
+/target
+**/*.rs.bk
+.env
+.env.*
+config/telemetry.toml
+config/*.local.toml
+*.pem
+*.key
+*.p12
+*.der
+.DS_Store
+Thumbs.db

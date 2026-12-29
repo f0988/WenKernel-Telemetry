@@ -1,0 +1,1875 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WenKernel Telemetry API",
+    "description": "WenKernel 遥测服务端 API（开源、自托管/官方同构部署）",
+    "contact": {
+      "name": "JiYunTech",
+      "email": "admin@email.jiyuntech.dpdns.org"
+    },
+    "license": {
+      "name": "Apache-2.0"
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/analytics/hardware/compatibility": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "operationId": "analytics_hardware_compat",
+        "responses": {
+          "200": {
+            "description": "硬件兼容性统计"
+          }
+        }
+      }
+    },
+    "/v1/analytics/kernels": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "operationId": "analytics_kernels",
+        "responses": {
+          "200": {
+            "description": "内核版本统计"
+          }
+        }
+      }
+    },
+    "/v1/analytics/os": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "operationId": "analytics_os",
+        "responses": {
+          "200": {
+            "description": "OS 版本统计"
+          }
+        }
+      }
+    },
+    "/v1/analytics/overview": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "operationId": "analytics_overview",
+        "responses": {
+          "200": {
+            "description": "总览统计"
+          }
+        }
+      }
+    },
+    "/v1/policy": {
+      "get": {
+        "tags": [
+          "status"
+        ],
+        "operationId": "get_policy",
+        "responses": {
+          "200": {
+            "description": "隐私策略（草案占位）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "tags": [
+          "status"
+        ],
+        "operationId": "get_status",
+        "responses": {
+          "200": {
+            "description": "服务状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/compatibility": {
+      "post": {
+        "tags": [
+          "telemetry"
+        ],
+        "operationId": "ingest_compatibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEnvelope_CompatibilityPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/crash": {
+      "post": {
+        "tags": [
+          "telemetry"
+        ],
+        "operationId": "ingest_crash",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEnvelope_CrashPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/filesystem": {
+      "post": {
+        "tags": [
+          "telemetry"
+        ],
+        "operationId": "ingest_filesystem",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEnvelope_FilesystemPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/hardware": {
+      "post": {
+        "tags": [
+          "telemetry"
+        ],
+        "operationId": "ingest_hardware",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEnvelope_HardwarePayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/kernel": {
+      "post": {
+        "tags": [
+          "telemetry"
+        ],
+        "operationId": "ingest_kernel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEnvelope_KernelPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/network": {
+      "post": {
+        "tags": [
+          "telemetry"
+        ],
+        "operationId": "ingest_network",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEnvelope_NetworkPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/performance": {
+      "post": {
+        "tags": [
+          "telemetry"
+        ],
+        "operationId": "ingest_performance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEnvelope_PerformancePayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "已接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcpiInfo": {
+        "type": "object",
+        "properties": {
+          "bios_vendor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bios_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tables_present": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ApiError": {
+        "type": "object",
+        "description": "API 错误响应",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "CompatibilityPayload": {
+        "type": "object",
+        "properties": {
+          "app_startups": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RateStat"
+              }
+            ]
+          },
+          "elf_loads": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RateStat"
+              }
+            ]
+          },
+          "linux_abi": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RateStat"
+              }
+            ]
+          },
+          "native_abi": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RateStat"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "CpuInfo": {
+        "type": "object",
+        "required": [
+          "vendor",
+          "model",
+          "cores",
+          "threads"
+        ],
+        "properties": {
+          "cores": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "frequency_mhz": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "model": {
+            "type": "string"
+          },
+          "threads": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "vendor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CrashPayload": {
+        "type": "object",
+        "description": "崩溃遥测负载（schema_version 1.0）\n仅允许崩溃类型与错误码，不得包含额外诊断内容。",
+        "required": [
+          "crash_type",
+          "error_code"
+        ],
+        "properties": {
+          "crash_type": {
+            "type": "string"
+          },
+          "error_code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ExceptionEvent": {
+        "type": "object",
+        "required": [
+          "exception_type",
+          "code"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "exception_type": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FilesystemPayload": {
+        "type": "object",
+        "properties": {
+          "mounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MountReport"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "HardwareCompatStat": {
+        "type": "object",
+        "required": [
+          "vendor",
+          "model",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "model": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string"
+          }
+        }
+      },
+      "HardwarePayload": {
+        "type": "object",
+        "description": "硬件遥测负载（schema_version 1.0）",
+        "required": [
+          "cpu",
+          "memory"
+        ],
+        "properties": {
+          "acpi": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AcpiInfo"
+              }
+            ]
+          },
+          "cpu": {
+            "$ref": "#/components/schemas/CpuInfo"
+          },
+          "memory": {
+            "$ref": "#/components/schemas/MemoryInfo"
+          },
+          "pci_devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PciDevice"
+            }
+          },
+          "storage_controllers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorageController"
+            }
+          },
+          "usb_devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsbDevice"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "IngestAck": {
+        "type": "object",
+        "description": "接收确认响应",
+        "required": [
+          "accepted",
+          "report_id",
+          "module",
+          "message"
+        ],
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "KernelPayload": {
+        "type": "object",
+        "description": "内核遥测负载（schema_version 1.0）",
+        "properties": {
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExceptionEvent"
+            }
+          },
+          "oopses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OopsEvent"
+            }
+          },
+          "panics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PanicEvent"
+            }
+          },
+          "subsystems": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/KernelSubsystemStats"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "KernelSubsystemStats": {
+        "type": "object",
+        "properties": {
+          "pmm": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PmmStats"
+              }
+            ]
+          },
+          "process": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ProcessStats"
+              }
+            ]
+          },
+          "scheduler": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SchedulerStats"
+              }
+            ]
+          },
+          "syscall": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SyscallStats"
+              }
+            ]
+          },
+          "vmm": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/VmmStats"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "MemoryInfo": {
+        "type": "object",
+        "required": [
+          "total_bytes"
+        ],
+        "properties": {
+          "available_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "total_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "MetricSummary": {
+        "type": "object",
+        "required": [
+          "min",
+          "max",
+          "avg"
+        ],
+        "properties": {
+          "avg": {
+            "type": "number",
+            "format": "double"
+          },
+          "max": {
+            "type": "number",
+            "format": "double"
+          },
+          "min": {
+            "type": "number",
+            "format": "double"
+          },
+          "p95": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ModuleInfo": {
+        "type": "object",
+        "description": "模块信息",
+        "required": [
+          "name",
+          "version"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "模块名（必须与路由对应）"
+          },
+          "version": {
+            "type": "string",
+            "description": "模块版本"
+          }
+        }
+      },
+      "MountReport": {
+        "type": "object",
+        "required": [
+          "fs_type",
+          "success"
+        ],
+        "properties": {
+          "failure_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fs_type": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "NameCount": {
+        "type": "object",
+        "required": [
+          "name",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "NetworkInterfaceStats": {
+        "type": "object",
+        "required": [
+          "interface_name"
+        ],
+        "properties": {
+          "connection_success_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "error_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "interface_name": {
+            "type": "string"
+          },
+          "packet_loss_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "NetworkPayload": {
+        "type": "object",
+        "properties": {
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NetworkInterfaceStats"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "OopsEvent": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "subsystem": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "OverviewCounts": {
+        "type": "object",
+        "required": [
+          "total_reports",
+          "distinct_devices",
+          "by_module"
+        ],
+        "properties": {
+          "by_module": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NameCount"
+            }
+          },
+          "distinct_devices": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total_reports": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "PanicEvent": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "subsystem": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "PciDevice": {
+        "type": "object",
+        "required": [
+          "vendor_id",
+          "device_id"
+        ],
+        "properties": {
+          "class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "device_id": {
+            "type": "string"
+          },
+          "driver": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vendor_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PerformancePayload": {
+        "type": "object",
+        "properties": {
+          "memory_usage_bytes": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MetricSummary"
+              }
+            ]
+          },
+          "sample_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "scheduling_latency_ms": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MetricSummary"
+              }
+            ]
+          },
+          "syscall_duration_ms": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MetricSummary"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "PmmStats": {
+        "type": "object",
+        "properties": {
+          "alloc_failures": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "total_allocations": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "PolicyResponse": {
+        "type": "object",
+        "description": "隐私政策响应（GET /v1/policy）",
+        "required": [
+          "policy_version",
+          "service",
+          "summary"
+        ],
+        "properties": {
+          "policy_version": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "ProcessStats": {
+        "type": "object",
+        "properties": {
+          "process_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "thread_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "RateStat": {
+        "type": "object",
+        "required": [
+          "total",
+          "success",
+          "failed"
+        ],
+        "properties": {
+          "failed": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "success": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "SchedulerStats": {
+        "type": "object",
+        "properties": {
+          "context_switches": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "runnable_tasks_avg": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ServerMode": {
+        "type": "string",
+        "description": "服务运行模式",
+        "enum": [
+          "official_hosted",
+          "self_hosted"
+        ]
+      },
+      "StatusResponse": {
+        "type": "object",
+        "description": "服务状态响应（GET /v1/status）",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "api_version",
+          "mode"
+        ],
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/ServerMode"
+          },
+          "service": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "StorageController": {
+        "type": "object",
+        "required": [
+          "controller_type"
+        ],
+        "properties": {
+          "controller_type": {
+            "type": "string"
+          },
+          "device_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "driver": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vendor_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "SyscallStats": {
+        "type": "object",
+        "properties": {
+          "failed_calls": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "total_calls": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemInfo": {
+        "type": "object",
+        "description": "系统信息",
+        "required": [
+          "kernel_version",
+          "os_version",
+          "arch"
+        ],
+        "properties": {
+          "arch": {
+            "type": "string",
+            "description": "架构（例如 \"x86_64\", \"aarch64\"）"
+          },
+          "kernel_version": {
+            "type": "string",
+            "description": "内核版本（例如 \"6.8.0-wenkernel\"）"
+          },
+          "os_version": {
+            "type": "string",
+            "description": "操作系统版本（例如 \"WenOS 0.1.0\"）"
+          }
+        }
+      },
+      "TelemetryEnvelope_CompatibilityPayload": {
+        "type": "object",
+        "description": "通用遥测上报信封（所有模块共用）",
+        "required": [
+          "schema_version",
+          "report_id",
+          "device_id",
+          "boot_id",
+          "timestamp",
+          "system",
+          "module",
+          "data"
+        ],
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "本次启动唯一 ID（UUID）"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "app_startups": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RateStat"
+                  }
+                ]
+              },
+              "elf_loads": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RateStat"
+                  }
+                ]
+              },
+              "linux_abi": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RateStat"
+                  }
+                ]
+              },
+              "native_abi": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RateStat"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "客户端匿名设备 ID（UUID）"
+          },
+          "module": {
+            "$ref": "#/components/schemas/ModuleInfo",
+            "description": "模块信息"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "单条上报唯一 ID（用于幂等去重）"
+          },
+          "schema_version": {
+            "type": "string",
+            "description": "Schema 版本（当前支持 \"1.0\"）"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemInfo",
+            "description": "系统信息"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC 时间戳",
+            "example": "2026-12-29T00:00:00Z"
+          }
+        }
+      },
+      "TelemetryEnvelope_CrashPayload": {
+        "type": "object",
+        "description": "通用遥测上报信封（所有模块共用）",
+        "required": [
+          "schema_version",
+          "report_id",
+          "device_id",
+          "boot_id",
+          "timestamp",
+          "system",
+          "module",
+          "data"
+        ],
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "本次启动唯一 ID（UUID）"
+          },
+          "data": {
+            "type": "object",
+            "description": "崩溃遥测负载（schema_version 1.0）\n仅允许崩溃类型与错误码，不得包含额外诊断内容。",
+            "required": [
+              "crash_type",
+              "error_code"
+            ],
+            "properties": {
+              "crash_type": {
+                "type": "string"
+              },
+              "error_code": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "客户端匿名设备 ID（UUID）"
+          },
+          "module": {
+            "$ref": "#/components/schemas/ModuleInfo",
+            "description": "模块信息"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "单条上报唯一 ID（用于幂等去重）"
+          },
+          "schema_version": {
+            "type": "string",
+            "description": "Schema 版本（当前支持 \"1.0\"）"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemInfo",
+            "description": "系统信息"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC 时间戳",
+            "example": "2026-12-29T00:00:00Z"
+          }
+        }
+      },
+      "TelemetryEnvelope_FilesystemPayload": {
+        "type": "object",
+        "description": "通用遥测上报信封（所有模块共用）",
+        "required": [
+          "schema_version",
+          "report_id",
+          "device_id",
+          "boot_id",
+          "timestamp",
+          "system",
+          "module",
+          "data"
+        ],
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "本次启动唯一 ID（UUID）"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "mounts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MountReport"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "客户端匿名设备 ID（UUID）"
+          },
+          "module": {
+            "$ref": "#/components/schemas/ModuleInfo",
+            "description": "模块信息"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "单条上报唯一 ID（用于幂等去重）"
+          },
+          "schema_version": {
+            "type": "string",
+            "description": "Schema 版本（当前支持 \"1.0\"）"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemInfo",
+            "description": "系统信息"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC 时间戳",
+            "example": "2026-12-29T00:00:00Z"
+          }
+        }
+      },
+      "TelemetryEnvelope_HardwarePayload": {
+        "type": "object",
+        "description": "通用遥测上报信封（所有模块共用）",
+        "required": [
+          "schema_version",
+          "report_id",
+          "device_id",
+          "boot_id",
+          "timestamp",
+          "system",
+          "module",
+          "data"
+        ],
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "本次启动唯一 ID（UUID）"
+          },
+          "data": {
+            "type": "object",
+            "description": "硬件遥测负载（schema_version 1.0）",
+            "required": [
+              "cpu",
+              "memory"
+            ],
+            "properties": {
+              "acpi": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AcpiInfo"
+                  }
+                ]
+              },
+              "cpu": {
+                "$ref": "#/components/schemas/CpuInfo"
+              },
+              "memory": {
+                "$ref": "#/components/schemas/MemoryInfo"
+              },
+              "pci_devices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PciDevice"
+                }
+              },
+              "storage_controllers": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/StorageController"
+                }
+              },
+              "usb_devices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/UsbDevice"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "客户端匿名设备 ID（UUID）"
+          },
+          "module": {
+            "$ref": "#/components/schemas/ModuleInfo",
+            "description": "模块信息"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "单条上报唯一 ID（用于幂等去重）"
+          },
+          "schema_version": {
+            "type": "string",
+            "description": "Schema 版本（当前支持 \"1.0\"）"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemInfo",
+            "description": "系统信息"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC 时间戳",
+            "example": "2026-12-29T00:00:00Z"
+          }
+        }
+      },
+      "TelemetryEnvelope_KernelPayload": {
+        "type": "object",
+        "description": "通用遥测上报信封（所有模块共用）",
+        "required": [
+          "schema_version",
+          "report_id",
+          "device_id",
+          "boot_id",
+          "timestamp",
+          "system",
+          "module",
+          "data"
+        ],
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "本次启动唯一 ID（UUID）"
+          },
+          "data": {
+            "type": "object",
+            "description": "内核遥测负载（schema_version 1.0）",
+            "properties": {
+              "exceptions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ExceptionEvent"
+                }
+              },
+              "oopses": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/OopsEvent"
+                }
+              },
+              "panics": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PanicEvent"
+                }
+              },
+              "subsystems": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/KernelSubsystemStats"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "客户端匿名设备 ID（UUID）"
+          },
+          "module": {
+            "$ref": "#/components/schemas/ModuleInfo",
+            "description": "模块信息"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "单条上报唯一 ID（用于幂等去重）"
+          },
+          "schema_version": {
+            "type": "string",
+            "description": "Schema 版本（当前支持 \"1.0\"）"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemInfo",
+            "description": "系统信息"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC 时间戳",
+            "example": "2026-12-29T00:00:00Z"
+          }
+        }
+      },
+      "TelemetryEnvelope_NetworkPayload": {
+        "type": "object",
+        "description": "通用遥测上报信封（所有模块共用）",
+        "required": [
+          "schema_version",
+          "report_id",
+          "device_id",
+          "boot_id",
+          "timestamp",
+          "system",
+          "module",
+          "data"
+        ],
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "本次启动唯一 ID（UUID）"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "interfaces": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/NetworkInterfaceStats"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "客户端匿名设备 ID（UUID）"
+          },
+          "module": {
+            "$ref": "#/components/schemas/ModuleInfo",
+            "description": "模块信息"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "单条上报唯一 ID（用于幂等去重）"
+          },
+          "schema_version": {
+            "type": "string",
+            "description": "Schema 版本（当前支持 \"1.0\"）"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemInfo",
+            "description": "系统信息"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC 时间戳",
+            "example": "2026-12-29T00:00:00Z"
+          }
+        }
+      },
+      "TelemetryEnvelope_PerformancePayload": {
+        "type": "object",
+        "description": "通用遥测上报信封（所有模块共用）",
+        "required": [
+          "schema_version",
+          "report_id",
+          "device_id",
+          "boot_id",
+          "timestamp",
+          "system",
+          "module",
+          "data"
+        ],
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "本次启动唯一 ID（UUID）"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "memory_usage_bytes": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MetricSummary"
+                  }
+                ]
+              },
+              "sample_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64",
+                "minimum": 0
+              },
+              "scheduling_latency_ms": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MetricSummary"
+                  }
+                ]
+              },
+              "syscall_duration_ms": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MetricSummary"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "客户端匿名设备 ID（UUID）"
+          },
+          "module": {
+            "$ref": "#/components/schemas/ModuleInfo",
+            "description": "模块信息"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "单条上报唯一 ID（用于幂等去重）"
+          },
+          "schema_version": {
+            "type": "string",
+            "description": "Schema 版本（当前支持 \"1.0\"）"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemInfo",
+            "description": "系统信息"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC 时间戳",
+            "example": "2026-12-29T00:00:00Z"
+          }
+        }
+      },
+      "UsbDevice": {
+        "type": "object",
+        "required": [
+          "vendor_id",
+          "product_id"
+        ],
+        "properties": {
+          "class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product_id": {
+            "type": "string"
+          },
+          "vendor_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VmmStats": {
+        "type": "object",
+        "properties": {
+          "map_failures": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "page_faults": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "status",
+      "description": "服务状态与策略"
+    },
+    {
+      "name": "telemetry",
+      "description": "遥测上报接口"
+    },
+    {
+      "name": "analytics",
+      "description": "公共统计与分析接口"
+    }
+  ]
+}
